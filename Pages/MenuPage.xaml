@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Test.Pages"
+    x:Class="Test.Pages.MenuPage"
+    BackgroundColor="#F0F2F5"
+    Title="Password Manager">
+
+    <ContentPage.BindingContext>
+        <vm:MenuPageViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Header -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="16"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Password Manager"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1D2939"
+                           HorizontalOptions="Center" />
+
+                    <Button Text="Add Category"
+                            ImageSource="plus_icon.png"
+                            ContentLayout="Left,10"
+                            BackgroundColor="#F5F8FA"
+                            TextColor="#1D2939"
+                            CornerRadius="10"
+                            FontAttributes="Bold"
+                            HeightRequest="48"
+                            Command="{Binding AddCategoryCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Categories -->
+            <CollectionView ItemsSource="{Binding Categories}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White"
+                               CornerRadius="8"
+                               Padding="10"
+                               HasShadow="True"
+                               Margin="0,4">
+                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                  ColumnSpacing="15"
+                                  VerticalOptions="Center">
+
+                                <!-- Just a plain label now, no tap -->
+                                <Label Text="{Binding .}"
+                                       FontSize="18"
+                                       VerticalOptions="Center"
+                                       TextColor="#1D2939" >
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Tapped="CategoryLabel_Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+
+                                <!-- Edit -->
+                                <ImageButton Source="edit_icon.png"
+                                             WidthRequest="24"
+                                             HeightRequest="24"
+                                             BackgroundColor="Transparent"
+                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MenuPageViewModel}}, Path=EditCategoryCommand}"
+                                             CommandParameter="{Binding .}"
+                                             Grid.Column="1"
+                                             Margin="0,0,5,0" />
+
+                                <!-- Delete -->
+                                <ImageButton Source="delete_icon.png"
+                                             WidthRequest="24"
+                                             HeightRequest="24"
+                                             BackgroundColor="Transparent"
+                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MenuPageViewModel}}, Path=DeleteCategoryCommand}"
+                                             CommandParameter="{Binding .}"
+                                             Grid.Column="2" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
